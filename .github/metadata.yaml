@@ -1,0 +1,11 @@
+description: "The Pair binary cartesian product type for typed two-component values in Swift."
+topics:
+  - primitives
+  - product-type
+  - data-structures
+  - type-safety
+  - ownership
+homepage: "https://rule.codes"
+readme:
+  family: E
+layer: atoms
