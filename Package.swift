@@ -12,10 +12,7 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "Pair", targets: ["Pair"]),
-
-        .library(name: "Pair Foundation Integration", targets: ["Pair Foundation Integration"]),
-        .library(name: "Pair Test Support", targets: ["Pair Test Support"]),
+        .library(name: "Pair", targets: ["Pair"])
     ],
     dependencies: [],
     targets: [
@@ -24,26 +21,10 @@ let package = Package(
             dependencies: [],
             path: "Sources/Pair"
         ),
-
-        .target(
-            name: "Pair Foundation Integration",
-            dependencies: [
-                .target(name: "Pair")
-            ],
-            path: "Sources/Pair Foundation Integration"
-        ),
-        .target(
-            name: "Pair Test Support",
-            dependencies: [
-                .target(name: "Pair")
-            ],
-            path: "Tests/Support"
-        ),
         .testTarget(
             name: "Pair Tests",
             dependencies: [
-                .target(name: "Pair"),
-                .target(name: "Pair Test Support"),
+                .target(name: "Pair")
             ],
             path: "Tests/Pair Tests"
         ),
