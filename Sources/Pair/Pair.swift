@@ -152,3 +152,31 @@ extension Pair where First: Copyable, Second: Copyable {
         (first, second)
     }
 }
+
+extension Pair: Swift::BitwiseCopyable where First: Swift::BitwiseCopyable, Second: Swift::BitwiseCopyable {}
+
+extension Pair: Swift::Comparable
+where
+    First: Swift::Comparable & ~Copyable,
+    Second: Swift::Comparable & ~Copyable
+{
+
+    @inlinable
+    public static func < (lhs: borrowing Pair, rhs: borrowing Pair) -> Bool {
+        if lhs.first < rhs.first { return true }
+        if rhs.first < lhs.first { return false }
+        return lhs.second < rhs.second
+    }
+}
+
+extension Pair: Swift::Equatable
+where
+    First: Swift::Equatable & ~Copyable,
+    Second: Swift::Equatable & ~Copyable
+{
+
+    @inlinable
+    public static func == (lhs: borrowing Pair, rhs: borrowing Pair) -> Bool {
+        lhs.first == rhs.first && lhs.second == rhs.second
+    }
+}
