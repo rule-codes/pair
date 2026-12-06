@@ -26,6 +26,19 @@ where First: Swift::Sendable & ~Copyable & ~Escapable, Second: Swift::Sendable &
     extension Pair: Swift::Codable where First: Swift::Codable, Second: Swift::Codable {}
 #endif
 
+extension Pair: Swift::Hashable
+where
+    First: Swift::Hashable & ~Copyable,
+    Second: Swift::Hashable & ~Copyable
+{
+
+    @inlinable
+    public borrowing func hash(into hasher: inout Hasher) {
+        first.hash(into: &hasher)
+        second.hash(into: &hasher)
+    }
+}
+
 extension Pair where First: ~Copyable, Second: ~Copyable & ~Escapable {
 
     @inlinable

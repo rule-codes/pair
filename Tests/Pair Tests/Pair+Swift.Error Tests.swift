@@ -1,9 +1,9 @@
 import Pair
 import Testing
 
-enum `Pair+Error Tests` {}
+enum `Pair+Swift.Error Tests` {}
 
-extension `Pair+Error Tests` {
+extension `Pair+Swift.Error Tests` {
     @Suite struct `Pair of errors` {
         struct Late: Swift::Error, Equatable {}
         struct Absent: Swift::Error, Equatable {}
