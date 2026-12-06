@@ -19,6 +19,8 @@ extension Pair: Swift::Copyable where First: Swift::Copyable & ~Escapable, Secon
 
 extension Pair: Swift::Escapable where First: Swift::Escapable & ~Copyable, Second: Swift::Escapable & ~Copyable {}
 
+extension Pair: Swift::Error where First: Swift::Error, Second: Swift::Error {}
+
 extension Pair: Swift::Sendable
 where First: Swift::Sendable & ~Copyable & ~Escapable, Second: Swift::Sendable & ~Copyable & ~Escapable {}
 
