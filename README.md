@@ -1,6 +1,6 @@
 # pair
 
-Use this package when you need exactly two values held together as one value, including values that are noncopyable or nonescapable, which a Swift tuple cannot carry with conformances. Start from `Pair<First, Second>`. For a product of any number of copyable values, use swift-product instead. For exactly one of two values, use swift-either.
+Use this package when you need exactly two values held together as one value, including values that are noncopyable or nonescapable, which a Swift tuple cannot carry with conformances. Start from `Pair<First, Second>`. For a product of any number of copyable values, use product instead. For exactly one of two values, use either.
 
 ## Laws
 
