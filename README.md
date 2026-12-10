@@ -1,13 +1,35 @@
 # pair
 
-Use this package when you need exactly two values held together as one value, including values that are noncopyable or nonescapable, which a Swift tuple cannot carry with conformances. Start from `Pair<First, Second>`. For a product of any number of copyable values, use product instead. For exactly one of two values, use either.
+Use this package when you need exactly two values held together as one value, including values that are noncopyable or nonescapable, which a Swift tuple cannot carry with conformances.
+
+Class: atom.
+
+## Products
+
+- `Pair` (library)
+- `Pair Test Support` (library)
+
+## Platforms
+
+- macOS 27
+- iOS 27
+- tvOS 27
+- watchOS 27
+- visionOS 27
+
+## Interface
+
+### Pair
+
+- `Pair` (struct)
 
 ## Laws
 
-- `Pair<First, Second>` has the same size, stride and alignment as the tuple `(First, Second)`, so a pair can stand in for a tuple in memory.
-- Ordering is lexicographic: `first` decides, and `second` is compared only when the `first` components are equal.
-- Two pairs are equal exactly when both components are equal.
-- `swapped` is an involution: swapping twice returns the original pair.
-- Mapping one component with the identity function returns the pair unchanged.
-- Mapping both components runs the `first` transform before the `second` transform. If the `first` transform throws, the `second` transform is never called.
-- Thrown as an error, a `Pair<First, Second>` means both failures hold at the same time.
+- `Pair.Laws.equality(_:_:)`
+- `Pair.Laws.failure(_:_:)`
+- `Pair.Laws.identity(first:)`
+- `Pair.Laws.identity(second:)`
+- `Pair.Laws.involution(_:)`
+- `Pair.Laws.layout()`
+- `Pair.Laws.order(_:_:)`
+- `Pair.Laws.sequence(_:)`
