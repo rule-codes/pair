@@ -1,4 +1,5 @@
 import Pair
+import Pair_Test_Support
 import Testing
 
 private func requiresBitwiseCopyable<T: BitwiseCopyable>(_: T.Type) {}
@@ -43,6 +44,15 @@ extension `Pair+BitwiseCopyable Tests`.`Bitwise pairs preserve tuple layout and 
     @Test
     func `Pair of two Ints has same alignment as tuple of two Ints`() {
         #expect(MemoryLayout<Pair<Int, Int>>.alignment == MemoryLayout<(Int, Int)>.alignment)
+    }
+
+    @Test
+    func `A pair has the layout of the tuple of its components`() {
+        #expect(Pair<Int, Int>.Laws.layout())
+        #expect(Pair<Int8, Int64>.Laws.layout())
+        #expect(Pair<UInt8, UInt16>.Laws.layout())
+        #expect(Pair<String, Double>.Laws.layout())
+        #expect(Pair<Pair<Int8, Int32>, Bool>.Laws.layout())
     }
 
     @Test

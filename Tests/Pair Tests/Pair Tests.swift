@@ -1,4 +1,5 @@
 import Pair
+import Pair_Test_Support
 import Testing
 
 struct Token: ~Copyable, Sendable {
@@ -206,11 +207,9 @@ extension `Pair Tests`.`Pairs preserve their components through transformation a
 
     @Test
     func `Pair equality compares both components`() {
-        let a = Pair(1, 2)
-        let b = Pair(1, 2)
-        let c = Pair(1, 3)
-        #expect(a == b)
-        #expect(a != c)
+        #expect(Pair<Int, Int>.Laws.equality(Pair(1, 2), Pair(1, 2)))
+        #expect(Pair<Int, Int>.Laws.equality(Pair(1, 2), Pair(1, 3)))
+        #expect(Pair<Int, Int>.Laws.equality(Pair(1, 2), Pair(0, 2)))
     }
 
     @Test
@@ -228,6 +227,16 @@ extension `Pair Tests`.`Pairs preserve their components through transformation a
         let a = Pair(1, 100)
         let b = Pair(2, 0)
         #expect(a < b)
+    }
+
+    @Test
+    func `Pair ordering is lexicographic`() {
+        let values = [Pair(1, 5), Pair(1, 7), Pair(2, 0), Pair(0, 9), Pair(1, 5)]
+        for lhs in values {
+            for rhs in values {
+                #expect(Pair<Int, Int>.Laws.order(lhs, rhs))
+            }
+        }
     }
 
     @Test
@@ -254,6 +263,17 @@ extension `Pair Tests`.`Pairs preserve their components through transformation a
 }
 
 extension `Pair Tests`.`Pairs preserve their components through transformation and checked conformances`.`Pair construction mapping and comparisons preserve component capabilities` {
+
+    @Test
+    func `Equality and order laws hold for noncopyable components`() {
+        let a = Pair(Ranked(value: 1), Ranked(value: 2))
+        let b = Pair(Ranked(value: 1), Ranked(value: 3))
+        let unequal = Pair<Ranked, Ranked>.Laws.equality(a, b)
+        let equal = Pair<Ranked, Ranked>.Laws.equality(a, a)
+        let ascending = Pair<Ranked, Ranked>.Laws.order(a, b)
+        let descending = Pair<Ranked, Ranked>.Laws.order(b, a)
+        #expect(unequal && equal && ascending && descending)
+    }
 
     @Test
     func `Equation compares equal noncopyable pair components`() {
@@ -319,22 +339,26 @@ extension `Pair Tests`.`Pairs preserve their components through transformation a
 extension `Pair Tests`.`Pairs preserve their components through transformation and checked conformances`.`Pair transformations preserve identity errors and nonescapable components` {
 
     @Test
-    func `map second with identity preserves value`() {
-        let pair = Pair(Token(value: 7), Token(value: 8))
-        let mapped = Pair<Token, Token>.map(pair, second: { $0 })
-        let second = mapped.second.value
-        #expect(second == 8)
+    func `Mapping one component with the identity returns the pair unchanged`() {
+        #expect(Pair<Int, String>.Laws.identity(first: { Pair(7, "eight") }))
+        #expect(Pair<Int, String>.Laws.identity(second: { Pair(7, "eight") }))
+        let first = Pair<Ranked, Ranked>.Laws.identity(first: { Pair(Ranked(value: 7), Ranked(value: 8)) })
+        let second = Pair<Ranked, Ranked>.Laws.identity(second: { Pair(Ranked(value: 7), Ranked(value: 8)) })
+        #expect(first && second)
     }
 
     @Test
-    func `double swap is identity`() {
-        let pair = Pair(Token(value: 1), Token(value: 2))
-        let once = Pair<Token, Token>.swapped(pair)
-        let twice = Pair<Token, Token>.swapped(once)
-        let first = twice.first.value
-        let second = twice.second.value
-        #expect(first == 1)
-        #expect(second == 2)
+    func `Swapping twice returns the original pair`() {
+        #expect(Pair<Int, String>.Laws.involution { Pair(1, "two") })
+        let noncopyable = Pair<Ranked, Ranked>.Laws.involution { Pair(Ranked(value: 1), Ranked(value: 2)) }
+        #expect(noncopyable)
+    }
+
+    @Test
+    func `Mapping both components runs first before second and stops at a throw`() {
+        #expect(Pair<Int, String>.Laws.sequence { Pair(1, "two") })
+        let noncopyable = Pair<Token, Token>.Laws.sequence { Pair(Token(value: 1), Token(value: 2)) }
+        #expect(noncopyable)
     }
 
     @Test
