@@ -328,7 +328,7 @@ extension `Pair Tests`.`Pairs preserve their components through transformation a
         assertSendable(pair)
     }
 
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `copyable sendable pair satisfies Sendable`() async {
         let pair = Pair(42, 99)
         let result = await Task { pair.first + pair.second }.value
