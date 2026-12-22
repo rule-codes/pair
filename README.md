@@ -4,6 +4,14 @@ Use this package when you need exactly two values held together as one value, in
 
 Class: atom.
 
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/pair", branch: "main")`
+- `.product(name: "Pair", package: "pair")`
+- `.product(name: "Pair Test Support", package: "pair")`
+
 ## Products
 
 - `Pair` (library)
@@ -22,6 +30,10 @@ Class: atom.
 ### Pair
 
 - `Pair` (struct)
+
+### Pair_Test_Support
+
+- `Pair.Laws` (enum)
 
 ## Laws
 
