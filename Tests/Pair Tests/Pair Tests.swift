@@ -64,10 +64,6 @@ extension `Pair Tests`.`Pairs preserve their components through transformation a
     @Suite struct `Pair construction mapping and comparisons preserve component capabilities` {}
 
     @Suite struct `Pair transformations preserve identity errors and nonescapable components` {}
-
-    @Suite struct `No pair integration cases are defined` {}
-
-    @Suite(.serialized) struct `No pair performance cases are defined` {}
 }
 
 extension `Pair Tests`.`Pairs preserve their components through transformation and checked conformances`.`Pair construction mapping and comparisons preserve component capabilities` {
