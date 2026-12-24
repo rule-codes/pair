@@ -2,7 +2,6 @@ public import Pair
 
 extension Pair where First: ~Copyable & ~Escapable, Second: ~Copyable & ~Escapable {
 
-    @frozen
     public enum Laws {}
 }
 
