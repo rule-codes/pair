@@ -14,12 +14,6 @@ extension `Pair+BitwiseCopyable Tests` {
 
 extension `Pair+BitwiseCopyable Tests`.`Bitwise pairs preserve tuple layout and component conformance` {
     @Suite struct `Bitwise pair layout and conformance follow their components` {}
-
-    @Suite struct `No bitwise pair boundary cases are defined` {}
-
-    @Suite struct `No bitwise pair integration cases are defined` {}
-
-    @Suite(.serialized) struct `No bitwise pair performance cases are defined` {}
 }
 
 extension `Pair+BitwiseCopyable Tests`.`Bitwise pairs preserve tuple layout and component conformance`.`Bitwise pair layout and conformance follow their components` {
