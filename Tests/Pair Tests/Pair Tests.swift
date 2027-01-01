@@ -1,5 +1,6 @@
 import Pair
 import Pair_Test_Support
+import Standard_Library_Extensions_Test_Support
 import Testing
 
 struct Token: ~Copyable, Sendable {
@@ -324,7 +325,7 @@ extension `Pair Tests`.`Pairs preserve their components through transformation a
         assertSendable(pair)
     }
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `copyable sendable pair satisfies Sendable`() async {
         let pair = Pair(42, 99)
         let result = await Task { pair.first + pair.second }.value
